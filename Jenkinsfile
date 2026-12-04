@@ -20,12 +20,13 @@ pipeline {
             steps { sh '.venv/bin/pip install -r requirements.txt' }
         }
         stage('Test') {
-            steps {
-                catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
-                    sh '.venv/bin/behave -f pretty -f allure_behave.formatter:AllureFormatter -o allure-results'
-                }
-            }
+    steps {
+        catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+            sh 'mkdir -p allure-results'
+            sh '.venv/bin/behave -f allure_behave.formatter:AllureFormatter -o allure-results'
         }
+    }
+}
     }
     post {
         always {
