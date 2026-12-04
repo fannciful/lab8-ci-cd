@@ -8,3 +8,4 @@
 6. If HTML Publisher blocks Allure scripts, download the archived report and run `python3 -m http.server 8000 --directory allure-report` after extracting it, or use the native Allure plugin configured with the installed CLI.
 
 The Docker image includes Chromium and matching driver for headless execution. Internet access is needed for dependencies and the demo website. No deployment is required by this assignment.
+Poll SCM verification
